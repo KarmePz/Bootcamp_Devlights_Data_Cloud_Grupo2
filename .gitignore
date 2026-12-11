@@ -1,0 +1,29 @@
+# Variables de entorno con credenciales reales
+.env
+.env.*
+!.env.sample
+
+# Volúmenes y datos locales de Docker
+postgres_data/
+pgadmin_data/
+metabase_data/
+*.db
+*.sqlite
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Sistema operativo (Windows / macOS / Linux)
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store
+._*
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-workspace
