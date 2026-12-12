@@ -41,10 +41,10 @@ CREATE TABLE oltp_normalizado.universidades (
 --Tabla de Periodo 1:N	===========================================================================================:
 CREATE TABLE oltp_normalizado.periodos_encuesta (
 	id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	anio SMALLINT NOT NULL UNIQUE,
-	cuatrimestre SMALLINT NOT NULL UNIQUE,
-	salario_minimo INT CHECK (salario_minimo > 0),
-	valor_dolar INT CHECK (valor_dolar > 0)
+	anio SMALLINT NOT NULL,
+	cuatrimestre SMALLINT NOT NULL,
+	indice_ipc FLOAT CHECK (indice_ipc > 0),
+	valor_dolar_mep FLOAT CHECK (valor_dolar_mep > 0)
 );
 
 
