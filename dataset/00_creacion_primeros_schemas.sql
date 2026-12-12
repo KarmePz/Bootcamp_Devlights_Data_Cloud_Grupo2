@@ -1,2 +1,2 @@
-CREATE SCHEMA sueldos_it_db.staging_lake;
-CREATE SCHEMA sueldos_it_db.oltp_normalizado;
+CREATE SCHEMA staging_lake;
+CREATE SCHEMA oltp_normalizado;
