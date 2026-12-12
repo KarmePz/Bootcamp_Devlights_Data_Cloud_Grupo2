@@ -61,13 +61,15 @@ BEGIN
         es.maximo_nivel_de_estudios,
         es.dedicacion,
         v_periodo_id,
-        es.sueldo_dolarizado,
+        COALESCE(es.sueldo_dolarizado, FALSE),
         es.estado,
         es.pagos_en_dolares,
         es.modalidad_de_trabajo,
         es.cantidad_de_personas_en_tu_organizacion,
         es.que_tanto_estas_usando_copilotchatgpt_u_otras_herramientas_de_i
     FROM staging_lake.encuestados_staging AS es
+    WHERE es.tengo_edad > 16
+      AND es.ultimo_salario_mensual_o_retiro_bruto_en_pesos_argentinos > 0
     ON CONFLICT (id) DO NOTHING;
 
 	--Raise como diagnostics nomas...

@@ -41,10 +41,11 @@ CREATE TABLE oltp_normalizado.universidades (
 --Tabla de Periodo 1:N	===========================================================================================:
 CREATE TABLE oltp_normalizado.periodos_encuesta (
 	id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-	anio SMALLINT NOT NULL UNIQUE,
-	cuatrimestre SMALLINT NOT NULL UNIQUE,
-	salario_minimo INT CHECK (salario_minimo > 0),
-	valor_dolar INT CHECK (valor_dolar > 0)
+	anio SMALLINT NOT NULL,
+	cuatrimestre SMALLINT NOT NULL,
+	indice_ipc NUMERIC(12, 4) CHECK (indice_ipc > 0),
+	valor_dolar_oficial NUMERIC(10, 2) CHECK (valor_dolar_oficial > 0),
+	UNIQUE (anio, cuatrimestre)
 );
 
 
@@ -70,6 +71,7 @@ CREATE TABLE oltp_normalizado.encuestados (
 	nivel_academico_alcanzado VARCHAR(50),
 	estado_academico VARCHAR(50),
 	carrera_id INT REFERENCES oltp_normalizado.carreras (id) ON DELETE SET NULL ON UPDATE CASCADE,
+	universidad_id INT REFERENCES oltp_normalizado.universidades (id) ON DELETE SET NULL ON UPDATE CASCADE,
 	nivel_uso_ia SMALLINT CHECK (nivel_uso_ia >= 0 AND nivel_uso_ia <= 5),
 	salario_dolarizado bool NOT NULL,
 	periodo_id SMALLINT NOT NULL REFERENCES oltp_normalizado.periodos_encuesta (id) ON DELETE RESTRICT ON UPDATE CASCADE

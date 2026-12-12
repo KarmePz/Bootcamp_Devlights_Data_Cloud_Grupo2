@@ -55,7 +55,8 @@ INSERT INTO oltp_normalizado.periodos_encuesta (anio, cuatrimestre, indice_ipc, 
 (2024, 2, 7313.954, 969.5),
 (2025, 1, 7864.1257, 1165),
 (2025, 2, 9603.8623, 1425),
-(2026, 1, 12785.9321, 1450);
+(2026, 1, 12785.9321, 1450)
+ON CONFLICT (anio, cuatrimestre) DO NOTHING;
 
 
 --Inserción de respuestas de STAGING_LAKE a la tabla de ENCUESTAS normalizada =============================================================:
@@ -117,7 +118,12 @@ ON CONFLICT (id) DO NOTHING;
 */
 
 
-CALL oltp_normalizado.cargar_encuestados(2025, 1); --Insertará las respuestas con el ID del periodo del año 2025, primer cuatrimestre, en este caso 3.
+-- Cambiá (anio, cuatrimestre) según el CSV que hayas subido a staging_lake:
+-- (2024, 1) para sysarmy_2024_staging.csv
+-- (2025, 1) para sysarmy_2025_1_staging.csv
+-- (2025, 2) para sysarmy_2025_2_staging.csv
+-- (2026, 1) para sysarmy_2026_staging.csv
+CALL oltp_normalizado.cargar_encuestados(2024, 1);
 
 
 --Insercion de las relaciones entre encuestados y LENGUAJES =============================================================:
