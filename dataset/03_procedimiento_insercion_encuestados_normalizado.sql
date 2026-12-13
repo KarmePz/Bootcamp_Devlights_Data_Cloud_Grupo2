@@ -42,7 +42,8 @@ BEGIN
         modalidad_pago,
         modalidad_trabajo,
         tamanio_organizacion,
-        nivel_uso_ia
+        nivel_uso_ia,
+        seniority
     )
     SELECT
         es.id,
@@ -66,7 +67,8 @@ BEGIN
         es.pagos_en_dolares,
         es.modalidad_de_trabajo,
         es.cantidad_de_personas_en_tu_organizacion,
-        es.que_tanto_estas_usando_copilotchatgpt_u_otras_herramientas_de_i
+        es.que_tanto_estas_usando_copilotchatgpt_u_otras_herramientas_de_i,
+        es.seniority
     FROM staging_lake.encuestados_staging AS es
     ON CONFLICT (id) DO NOTHING;
 

@@ -46,6 +46,7 @@ CROSS JOIN LATERAL UNNEST(string_to_array(lower(es.contas_con_beneficios_adicion
 WHERE nullif(BTRIM(valores), '') IS NOT NULL
 	AND BTRIM(valores) <> '-'
 	AND BTRIM(valores) <> '.'
+	AND char_length(BTRIM(valores)) <= 200
 ON CONFLICT (descripcion) DO NOTHING;
 
 
