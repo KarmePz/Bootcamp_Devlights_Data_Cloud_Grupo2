@@ -46,6 +46,7 @@ CROSS JOIN LATERAL UNNEST(string_to_array(lower(es.contas_con_beneficios_adicion
 WHERE nullif(BTRIM(valores), '') IS NOT NULL
 	AND BTRIM(valores) <> '-'
 	AND BTRIM(valores) <> '.'
+	AND char_length(BTRIM(valores)) <= 200
 ON CONFLICT (descripcion) DO NOTHING;
 
 
@@ -117,7 +118,7 @@ ON CONFLICT (id) DO NOTHING;
 */
 
 
-CALL oltp_normalizado.cargar_encuestados(2025, 1); --Insertará las respuestas con el ID del periodo del año 2025, primer cuatrimestre, en este caso 3.
+CALL oltp_normalizado.cargar_encuestados(2025::smallint, 1::smallint); --Insertará las respuestas con el ID del periodo del año 2025, primer cuatrimestre, en este caso 3.
 
 
 --Insercion de las relaciones entre encuestados y LENGUAJES =============================================================:
@@ -216,6 +217,15 @@ INNER JOIN oltp_normalizado.universidades AS u ON u.nombre = BTRIM(es.institucio
 WHERE NULLIF(BTRIM(es.carrera), '') IS NOT NULL AND NULLIF(BTRIM(es.institucion_educativa), '') IS NOT NULL
 ON CONFLICT DO NOTHING;
 
+
+-- Se ejecuta una sola vez
+ALTER TABLE oltp_normalizado.encuestados
+    ADD COLUMN IF NOT EXISTS universidad_id INTEGER;
+
+ALTER TABLE oltp_normalizado.encuestados
+    ADD CONSTRAINT fk_encuestados_universidad
+        FOREIGN KEY (universidad_id) REFERENCES oltp_normalizado.universidades (id)
+        ON DELETE SET NULL ON UPDATE CASCADE;
 
 --Enlazar cada encuestado con su carrera y universidad correspondiente =============================================================:
 UPDATE oltp_normalizado.encuestados AS e
